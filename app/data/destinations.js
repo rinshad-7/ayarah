@@ -131,6 +131,18 @@ const destinations = [
     description:
       "Ride the historic trams, explore tiled neighbourhoods, and linger over Portuguese food in this sunny riverside city.",
   },
+  {
+    name: "Paris",
+    country: "France",
+    category: "Culture",
+    image:
+      "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85",
+    days: "4 days",
+    rating: "4.9",
+    imageAlt: "Eiffel Tower and Paris rooftops at sunset",
+    description:
+      "Spend unhurried days among landmark boulevards, riverside walks, art museums, and neighbourhood cafes.",
+  },
 ];
 
 export default destinations;

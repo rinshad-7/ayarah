@@ -1,4 +1,5 @@
 import SubpageHeader from "../components/SubpageHeader";
+import SiteFooter from "../components/SiteFooter";
 import destinations from "../data/destinations";
 
 export const metadata = {
@@ -28,7 +29,7 @@ export default function DestinationsPage() {
           <h2>Popular places, <em>thoughtfully chosen.</em></h2>
         </div>
         <div className="destination-list-grid">
-          {destinations.slice(0, 10).map((destination) => (
+          {destinations.map((destination) => (
             <article className="destination-detail-card" key={destination.name}>
               <div
                 className="destination-detail-photo"
@@ -58,6 +59,7 @@ export default function DestinationsPage() {
           ))}
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }

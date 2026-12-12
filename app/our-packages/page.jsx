@@ -1,4 +1,5 @@
 import SubpageHeader from "../components/SubpageHeader";
+import SiteFooter from "../components/SiteFooter";
 
 export const metadata = {
   title: "Our Packages",
@@ -54,6 +55,7 @@ export default function PackagesPage() {
           ))}
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }

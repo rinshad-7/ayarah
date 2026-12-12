@@ -1,4 +1,5 @@
 import SubpageHeader from "../components/SubpageHeader";
+import SiteFooter from "../components/SiteFooter";
 
 export const metadata = {
   title: "Contact Us",
@@ -38,6 +39,7 @@ export default function ContactUsPage() {
           </a>
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }

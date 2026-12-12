@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import destinations from "./data/destinations";
+import SiteFooter from "./components/SiteFooter";
 
 const heroSlides = [
   {
@@ -28,7 +29,6 @@ const placeSuggestions = [
   "New York, USA",
   "London, UK",
   "Singapore",
-  "Dubai, UAE",
   "Tokyo, Japan",
   "Bali, Indonesia",
   "Phuket, Thailand",
@@ -499,34 +499,9 @@ export default function Home() {
           </p>
           <a className="story-link" href="#plan">Let&apos;s make it yours <Icon name="arrow" size={18} /></a>
         </div>
-        <div className="story-note"><span>Curated with care</span><strong>Since 2016</strong></div>
       </section>
 
-      <footer className="site-footer" id="contact">
-        <a className="footer-brand" href="#" aria-label="Ayarah Travel home">
-          <Image src="/ayarah-logo-light.png" alt="Ayarah Travel Solutions" width={3000} height={700} className="brand-logo" />
-        </a>
-        <p>Thoughtful journeys. Lasting stories.</p>
-        <a
-          className="instagram-link"
-          href="https://www.instagram.com/ayarahtravelsolutions?lqvp=MWo2N2FxcXNud3FwMw=="
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Follow Ayarah Travel Solutions on Instagram"
-        >
-          <Icon name="instagram" size={17} />
-          <span>@ayarahtravelsolutions</span>
-        </a>
-        <a
-          className="email-link"
-          href="mailto:travelwithayarah@gmail.com"
-          aria-label="Email Ayarah Travel Solutions"
-        >
-          <Icon name="mail" size={17} />
-          <span>travelwithayarah@gmail.com</span>
-        </a>
-        <span>© {new Date().getFullYear()} Ayarah Travel Solutions</span>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
