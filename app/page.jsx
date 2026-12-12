@@ -1,118 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import destinations from "./data/destinations";
 
-const destinations = [
+const heroSlides = [
   {
-    name: "Ubud",
-    country: "Bali, Indonesia",
-    category: "Nature",
-    image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85",
-    days: "5 days",
-    rating: "4.9",
-    imageAlt: "Lush green rice terraces in Ubud, Bali",
+    image: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=2200&q=90",
+    caption: "Somewhere in the Indonesian archipelago",
   },
   {
-    name: "Bali",
-    country: "Indonesia",
-    category: "Coastal",
-    image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85",
-    days: "6 days",
-    rating: "4.9",
-    imageAlt: "Tropical beach and turquoise water in Bali, Indonesia",
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=90",
+    caption: "Along the beaches of Bali",
   },
   {
-    name: "Phuket",
-    country: "Thailand",
-    category: "Coastal",
-    image:
-      "https://images.unsplash.com/photo-1504214208698-ea1916a2195a?auto=format&fit=crop&w=900&q=85",
-    days: "5 days",
-    rating: "4.8",
-    imageAlt: "Tropical island scenery in Phuket, Thailand",
+    image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90",
+    caption: "A quiet escape in the mountains",
   },
   {
-    name: "Amalfi Coast",
-    country: "Italy",
-    category: "Coastal",
-    image:
-      "https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=900&q=85",
-    days: "6 days",
-    rating: "4.8",
-    imageAlt: "Colourful villages along the Amalfi coastline",
-  },
-  {
-    name: "Kyoto",
-    country: "Japan",
-    category: "Culture",
-    image:
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85",
-    days: "4 days",
-    rating: "4.9",
-    imageAlt: "Traditional wooden street in Kyoto, Japan",
-  },
-  {
-    name: "Swiss Alps",
-    country: "Switzerland",
-    category: "Nature",
-    image:
-      "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=85",
-    days: "7 days",
-    rating: "5.0",
-    imageAlt: "Mountain peaks and alpine lake in Switzerland",
-  },
-  {
-    name: "Maldives",
-    country: "Maldives",
-    category: "Coastal",
-    image:
-      "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85",
-    days: "6 days",
-    rating: "4.9",
-    imageAlt: "Aerial view of turquoise water and island villas in the Maldives",
-  },
-  {
-    name: "Reykjavik",
-    country: "Iceland",
-    category: "Adventure",
-    image:
-      "https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=900&q=85",
-    days: "5 days",
-    rating: "4.8",
-    imageAlt: "Dramatic Icelandic landscape beneath a bright sky",
-  },
-  {
-    name: "Marrakech",
-    country: "Morocco",
-    category: "Culture",
-    image:
-      "https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=85",
-    days: "4 days",
-    rating: "4.8",
-    imageAlt: "Warmly coloured architecture in Marrakech, Morocco",
-  },
-  {
-    name: "Patagonia",
-    country: "Chile",
-    category: "Nature",
-    image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
-    days: "8 days",
-    rating: "5.0",
-    imageAlt: "Snow-capped peaks in the Patagonia mountain range",
-  },
-  {
-    name: "Lisbon",
-    country: "Portugal",
-    category: "Culture",
-    image:
-      "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=85",
-    days: "4 days",
-    rating: "4.7",
-    imageAlt: "Historic street and colourful tiled buildings in Lisbon",
+    image: "https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=2200&q=90",
+    caption: "Somewhere worth getting lost in",
   },
 ];
 
@@ -239,6 +146,16 @@ export default function Home() {
   const [travelDate, setTravelDate] = useState("");
   const [travelers, setTravelers] = useState("2");
   const [tripNotice, setTripNotice] = useState("");
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const slideTimer = window.setInterval(() => {
+      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
+    }, 5000);
+
+    return () => window.clearInterval(slideTimer);
+  }, []);
 
   const visibleDestinations = useMemo(
     () =>
@@ -308,20 +225,44 @@ export default function Home() {
           />
         </a>
         <nav className="main-nav" aria-label="Main navigation">
-          <a className="nav-active" href="#discover">Discover</a>
-          <a href="#destinations">Destinations</a>
-          <a href="#about">Our story</a>
+          <a className="nav-active" href="/">Home</a>
+          <a href="/destinations">Destinations</a>
+          <a href="/our-packages">Our packages</a>
+          <a href="/about-us">About us</a>
         </nav>
         <a className="header-cta" href="#plan">
           Plan a trip <Icon name="arrow" size={17} />
         </a>
-        <a className="mobile-menu" href="#destinations" aria-label="View destinations">
+        <button
+          type="button"
+          className="mobile-menu"
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+        >
           <Icon name="menu" size={23} />
-        </a>
+        </button>
+        <nav
+          className={`mobile-navigation${mobileMenuOpen ? " is-open" : ""}`}
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          aria-hidden={!mobileMenuOpen}
+        >
+          <a href="/" onClick={() => setMobileMenuOpen(false)}>Home</a>
+          <a href="/destinations" onClick={() => setMobileMenuOpen(false)}>Destinations</a>
+          <a href="/about-us" onClick={() => setMobileMenuOpen(false)}>About us</a>
+          <a href="/contact-us" onClick={() => setMobileMenuOpen(false)}>Contact us</a>
+          <a href="/our-packages" onClick={() => setMobileMenuOpen(false)}>Our packages</a>
+        </nav>
       </header>
 
       <section className="hero" id="discover" aria-labelledby="hero-title">
-        <div className="hero-image" />
+        <div
+          key={activeHeroSlide}
+          className="hero-image"
+          style={{ backgroundImage: `url("${heroSlides[activeHeroSlide].image}")` }}
+        />
         <div className="hero-shade" />
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow"><span /> THE WORLD, A LITTLE CLOSER</p>
@@ -339,9 +280,12 @@ export default function Home() {
         </div>
         <div className="hero-caption">
           <span className="caption-line" />
-          <span>Somewhere in the Indonesian archipelago</span>
+          <span>{heroSlides[activeHeroSlide].caption}</span>
         </div>
-        <div className="hero-index">01 <span>/</span> 04</div>
+        <div className="hero-index">
+          {String(activeHeroSlide + 1).padStart(2, "0")} <span>/</span>{" "}
+          {String(heroSlides.length).padStart(2, "0")}
+        </div>
 
         <form className="trip-search" id="plan" onSubmit={planTrip}>
           <div className="search-field location-field">
@@ -558,7 +502,7 @@ export default function Home() {
         <div className="story-note"><span>Curated with care</span><strong>Since 2016</strong></div>
       </section>
 
-      <footer className="site-footer">
+      <footer className="site-footer" id="contact">
         <a className="footer-brand" href="#" aria-label="Ayarah Travel home">
           <Image src="/ayarah-logo-light.png" alt="Ayarah Travel Solutions" width={3000} height={700} className="brand-logo" />
         </a>
