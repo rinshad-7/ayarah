@@ -38,7 +38,7 @@ export default function SiteFooter() {
           </a>
           <a
             className="instagram-link"
-            href="https://www.instagram.com/ayarahtravelsolutions?lqvp=MWo2N2FxcXNud3FwMw=="
+            href="https://www.instagram.com/travelwithayarah?evlk=MWh4dDAydDh5OHJoMg=="
             target="_blank"
             rel="noopener noreferrer"
           >
